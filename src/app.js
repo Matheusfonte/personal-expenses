@@ -1,15 +1,16 @@
 const express = require('express');
-const expenseView = require('./views/expense.js');
+const ExpenseView = require('./views/expense.js');
 
 const app = express();
+const expense = new ExpenseView();
 
 app.use(express.json());
 
-app.get('/expenses', expenseView.getAll());
-app.get('/expense/:id', expenseView.getById());
-app.post('/expense', expenseView.create());
-app.put('/expense/:id', expenseView.update());
-app.delete('/expense/:id', expenseView.delete());
+app.get('/api/expenses', expense.getAll);
+app.get('/api/expenses/:id', expense.getById);
+app.post('/api/expenses', expense.create);
+app.put('/api/expenses/:id', expense.update);
+app.delete('/api/expenses/:id', expense.delete);
 
 app.listen(3000, () => {
     console.log(`Servidor rodando na porta:  http://localhost:${3000}`);
